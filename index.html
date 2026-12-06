@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Todos</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>My Todos</h1>
+
+      <!-- ログイン・ユーザー登録画面 -->
+      <section id="auth-section">
+        <h2>ログイン</h2>
+
+        <form id="login-form">
+          <input
+            type="email"
+            id="login-email"
+            placeholder="メールアドレス"
+            required
+          />
+
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="login-password"
+              placeholder="パスワード"
+              required
+            />
+
+            <button
+              type="submit"
+              class="toggle-password is-hidden"
+              data-target="login-password"
+              aria-label="パスワードを表示"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"
+                ></path>
+                <circle cx="12" cy="12" r="3"></circle>
+                <line class="eye-slash" x1="4" y1="4" x2="20" y2="20"></line>
+              </svg>
+            </button>
+          </div>
+
+          <button type="submit">ログイン</button>
+        </form>
+
+        <h2>サインアップ</h2>
+
+        <form id="register-form">
+          <input
+            type="email"
+            id="register-email"
+            placeholder="メールアドレス"
+            required
+          />
+
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="register-password"
+              placeholder="パスワード"
+              required
+            />
+
+            <button
+              type="button"
+              class="toggle-password is-hidden"
+              data-target="register-password"
+              aria-label="パスワードを表示"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"
+                ></path>
+                <circle cx="12" cy="12" r="3"></circle>
+                <line class="eye-slash" x1="4" y1="4" x2="20" y2="20"></line>
+              </svg>
+            </button>
+          </div>
+
+          <button type="submit">サインアップ</button>
+        </form>
+
+        <p id="auth-message"></p>
+      </section>
+
+      <!-- Todo画面 -->
+      <section id="todo-section" hidden>
+        <div class="user-info">
+          <span id="user-email"></span>
+          <button id="logout">ログアウト</button>
+        </div>
+
+        <h2>
+          Todos
+          <button id="purge">一括削除</button>
+        </h2>
+
+        <ul id="todos">
+          <!-- JavaScriptで生成されるTodoのひな形 -->
+
+          <!-- 未完了のTodo -->
+          <!--
+            <li>
+              <input type="checkbox">
+              <span>Todoのタイトル</span>
+              <button aria-label="Todoを削除">x</button>
+            </li>
+          -->
+
+          <!-- 完了済みのTodo -->
+          <!--
+            <li class="completed">
+              <input type="checkbox" checked>
+              <span>Todoのタイトル</span>
+              <button aria-label="Todoを削除">x</button>
+            </li>
+          -->
+        </ul>
+
+        <form id="add-form">
+          <input
+            type="text"
+            id="todo-title"
+            placeholder="新しいTodo"
+            required
+          />
+          <button type="submit">追加</button>
+        </form>
+
+        <button id="delete-account">アカウント削除</button>
+      </section>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>

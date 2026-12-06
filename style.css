@@ -1,0 +1,326 @@
+@charset "UTF-8";
+
+/* 1.基本設定 */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 30px 15px;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  color: #333;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 2.全体レイアウト */
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 25px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  text-align: center;
+}
+
+h2 {
+  margin-top: 25px;
+}
+
+/* Todo画面のTodosと一括削除を左右に配置 */
+#todo-section h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 3.入力欄 */
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+input:focus {
+  outline: 2px solid #3498db;
+  border-color: #3498db;
+}
+
+/* 4.ボタン共通設定 */
+
+button {
+  border: none;
+  border-radius: 5px;
+  padding: 10px 16px;
+  color: white;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.1s;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* マウスを乗せた時 */
+button:hover {
+  filter: brightness(1.1);
+}
+
+/* クリックしている間 */
+button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* キーボード操作時 */
+button:focus-visible {
+  outline: 3px solid #f1c40f;
+  outline-offset: 3px;
+}
+
+/* 5.ログイン・ユーザー登録 */
+
+#login-form,
+#register-form {
+  margin-bottom: 20px;
+}
+
+#login-form > button,
+#register-form > button {
+  background-color: #3498db;
+  box-shadow: 0 3px 0 #217dbb;
+}
+
+#login-form > button:hover,
+#register-form > button:hover {
+  background-color: #2980b9;
+  filter: none;
+}
+
+#login-form > button:active,
+#register-form > button:active {
+  background-color: #216a9b;
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* 6.パスワード表示の切り替え */
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-wrapper input {
+  padding-right: 45px;
+}
+
+.password-wrapper .toggle-password {
+  position: absolute;
+  right: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  padding: 0;
+
+  background: transparent;
+  box-shadow: none;
+  color: #555;
+}
+
+.toggle-password svg {
+  width: 20px;
+  height: 20px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 非表示時は斜線あり */
+.toggle-password.is-hidden .eye-slash {
+  display: block;
+}
+
+/* 表示時は斜線なし */
+.toggle-password:not(.is-hidden) .eye-slash {
+  display: none;
+}
+
+.password-wrapper .toggle-password:hover {
+  background: transparent;
+  color: #3498db;
+  box-shadow: none;
+  filter: none;
+}
+
+.password-wrapper .toggle-password:active {
+  background: transparent;
+  transform: scale(0.9);
+}
+
+/* 7.ユーザー情報・ログアウト */
+
+.user-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+#logout {
+  background-color: #555;
+  box-shadow: 0 3px 0 #333;
+}
+
+#logout:hover {
+  background-color: #444;
+  filter: none;
+}
+
+#logout:active {
+  background-color: #333;
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* 8.Todoリスト */
+
+#todos {
+  padding: 0;
+  list-style: none;
+}
+
+#todos li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+#todos li input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+#todos li span {
+  flex: 1;
+}
+
+#todos li.completed span {
+  color: #999;
+  text-decoration: line-through;
+}
+
+/* 9.Todo削除ボタン */
+
+#todos li button {
+  padding: 6px 12px;
+  background-color: #e74c3c;
+  box-shadow: 0 3px 0 #bd3326;
+}
+
+#todos li button:hover {
+  background-color: #d93627;
+  filter: none;
+}
+
+#todos li button:active {
+  background-color: #a9271c;
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* 10.一括削除ボタン */
+
+#purge {
+  padding: 8px 13px;
+  font-size: 13px;
+
+  background-color: #e67e22;
+  box-shadow: 0 3px 0 #b85c0b;
+}
+
+#purge:hover {
+  background-color: #cf6d16;
+  filter: none;
+}
+
+#purge:active {
+  background-color: #a6530b;
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* 11.Todo追加フォーム・追加 */
+
+#add-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+#add-form input {
+  flex: 1;
+}
+
+#add-form button {
+  background-color: #3498db;
+  box-shadow: 0 3px 0 #217dbb;
+}
+
+#add-form button:hover {
+  background-color: #2980b9;
+  filter: none;
+}
+
+#add-form button:active {
+  background-color: #216a9b;
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* 12.アカウント削除 */
+
+#delete-account {
+  display: block;
+  margin: 30px 0 0 auto;
+
+  background-color: #e74c3c;
+  box-shadow: 0 3px 0 #bd3326;
+}
+
+#delete-account:hover {
+  background-color: #d93627;
+  filter: none;
+}
+
+#delete-account:active {
+  background-color: #a9271c;
+  transform: translateY(3px);
+  box-shadow: none;
+}
